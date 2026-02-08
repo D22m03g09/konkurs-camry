@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Розыгрыш призов: Toyota Camry V55, 250 000₽, iPhone 17 Pro Max</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #e63946;
+            --accent: #f1faee;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+            --success: #2a9d8f;
+            --gray: #8d99ae;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 6px 25px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(26, 58, 95, 0.05) 0%, rgba(230, 57, 70, 0.03) 100%);
+            z-index: -1;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(120deg, var(--primary) 0%, #0d2a47 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px 80px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, transparent 0%, var(--primary) 100%);
+            z-index: 1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #fff 0%, #a8d1ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            color: #ffd700;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Prizes Section */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 70px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--primary);
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .prizes-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .prize-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 350px;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .prize-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .prize-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .prize-card.first::before {
+            background: linear-gradient(90deg, #ffd700, #ff9900);
+        }
+        
+        .prize-card.second::before {
+            background: linear-gradient(90deg, #c0c0c0, #a9a9a9);
+        }
+        
+        .prize-card.third::before {
+            background: linear-gradient(90deg, #cd7f32, #b8860b);
+        }
+        
+        .prize-icon {
+            font-size: 5rem;
+            text-align: center;
+            padding: 30px 0;
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        .prize-card.first .prize-icon {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffecb3 100%);
+            color: #d4af37;
+        }
+        
+        .prize-card.second .prize-icon {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            color: #a9a9a9;
+        }
+        
+        .prize-card.third .prize-icon {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe0b2 100%);
+            color: #cd7f32;
+        }
+        
+        .prize-content {
+            padding: 30px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .place {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .prize-card.first .place {
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .prize-card.second .place {
+            color: #a9a9a9;
+        }
+        
+        .prize-card.third .place {
+            color: #cd7f32;
+        }
+        
+        .prize-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 15px 0;
+            color: var(--dark);
+            min-height: 60px;
+        }
+        
+        .prize-description {
+            color: var(--gray);
+            margin: 20px 0;
+            flex-grow: 1;
+        }
+        
+        /* Steps Section */
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 300px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+        }
+        
+        .step-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            margin: 30px 0 20px;
+            color: var(--primary);
+        }
+        
+        .step-description {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+        
+        .whatsapp-icon {
+            font-size: 3.5rem;
+            color: #25D366;
+            margin: 15px 0;
+            display: block;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d2a47 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-description {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .copy-container {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        
+        #linkInput {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        #linkInput:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        
+        .copy-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: #c12939;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.6);
+        }
+        
+        .copy-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .copy-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--success);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.95rem;
+        }
+        
+        .terms {
+            max-width: 800px;
+            margin: 20px auto 0;
+            line-height: 1.7;
+            opacity: 0.85;
+        }
+        
+        .contact {
+            margin-top: 25px;
+            font-weight: 600;
+            color: #a8d1ff;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 50px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .prize-icon {
+                font-size: 4rem;
+                padding: 25px 0;
+            }
+            
+            .place {
+                font-size: 1.6rem;
+            }
+            
+            .prize-name {
+                font-size: 1.5rem;
+            }
+            
+            .step-card {
+                padding: 30px 20px;
+            }
+            
+            .step-number {
+                width: 45px;
+                height: 45px;
+                font-size: 1.6rem;
+                top: -15px;
+            }
+            
+            .step-title {
+                font-size: 1.4rem;
+            }
+            
+            .cta-title {
+                font-size: 2.3rem;
+            }
+            
+            .cta-description {
+                font-size: 1.2rem;
+            }
+            
+            .copy-btn {
+                padding: 12px 35px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 40px 20px 60px;
+            }
+            
+            h1 {
+                font-size: 2.1rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 40px;
+            }
+            
+            .prize-card {
+                max-width: 100%;
+            }
+            
+            .prize-icon {
+                font-size: 3.5rem;
+                padding: 20px 0;
+            }
+            
+            .place {
+                font-size: 1.5rem;
+            }
+            
+            .prize-name {
+                font-size: 1.4rem;
+                min-height: auto;
+            }
+            
+            .step-card {
+                min-width: 100%;
+                padding: 25px 15px;
+            }
+            
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+                top: -12px;
+            }
+            
+            .step-title {
+                font-size: 1.3rem;
+                margin: 25px 0 15px;
+            }
+            
+            .whatsapp-icon {
+                font-size: 3rem;
+            }
+            
+            .cta-section {
+                padding: 60px 20px;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+            
+            .cta-description {
+                font-size: 1.1rem;
+            }
+            
+            .copy-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Грандиозный розыгрыш призов!</h1>
+                <p class="subtitle">Разыгрываем <span class="highlight">Toyota Camry V55</span>, <span class="highlight">250 000 рублей</span> и <span class="highlight">iPhone 17 Pro Max</span> среди участников!</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Prizes Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Призы</h2>
+            <div class="prizes-container">
+                <!-- First Place -->
+                <div class="prize-card first floating">
+                    <div class="prize-icon">🏆</div>
+                    <div class="prize-content">
+                        <div class="place">1 место</div>
+                        <h3 class="prize-name">Toyota Camry V55</h3>
+                        <p class="prize-description">Совершенно новый автомобиль премиум-класса. Мощный двигатель, комфортный салон и передовые технологии безопасности.</p>
+                    </div>
+                </div>
+                
+                <!-- Second Place -->
+                <div class="prize-card second floating" style="animation-delay: 0.2s">
+                    <div class="prize-icon">💰</div>
+                    <div class="prize-content">
+                        <div class="place">2 место</div>
+                        <h3 class="prize-name">250 000 рублей</h3>
+                        <p class="prize-description">Крупная денежная сумма на ваши цели: путешествия, образование, покупки или инвестиции — вы решаете сами!</p>
+                    </div>
+                </div>
+                
+                <!-- Third Place -->
+                <div class="prize-card third floating" style="animation-delay: 0.4s">
+                    <div class="prize-icon">📱</div>
+                    <div class="prize-content">
+                        <div class="place">3 место</div>
+                        <h3 class="prize-name">iPhone 17 Pro Max</h3>
+                        <p class="prize-description">Флагманский смартфон с лучшей камерой, мощным процессором и инновационными функциями. Самые современные технологии у вас в руках.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="section" style="background-color: var(--light);">
+        <div class="container">
+            <h2 class="section-title">Как участвовать</h2>
+            <div class="steps-container">
+                <!-- Step 1 -->
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="whatsapp-icon">💬</div>
+                    <h3 class="step-title">Напишите в WhatsApp</h3>
+                    <p class="step-description">Отправьте слово <span style="font-weight: 700; color: var(--secondary);">"участвую"</span> нашему менеджеру в WhatsApp, чтобы подтвердить свое участие в розыгрыше.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="whatsapp-icon">📲</div>
+                    <h3 class="step-title">Опубликуйте ссылку</h3>
+                    <p class="step-description">Добавьте ссылку на этот сайт в свой статус WhatsApp на 24 часа, чтобы друзья тоже узнали о возможности выиграть призы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Участвуйте прямо сейчас!</h2>
+                <p class="cta-description">Следуйте простым шагам выше, чтобы принять участие в розыгрыше. Победителей определим случайным образом и объявим в наших социальных сетях.</p>
+                
+                <div class="copy-container">
+                    <input type="text" id="linkInput" value="https://розыгрыш-призов.рф" readonly>
+                </div>
+                
+                <button class="copy-btn pulse" id="copyBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Скопировать ссылку для статуса
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Организатор розыгрыша: ООО "Призовой фонд", ИНН 7701234567</p>
+            <p class="terms">Розыгрыш проводится с 10.02.2026 по 10.03.2026. Участие в розыгрыше означает согласие с условиями и правилами. Победители будут определены случайным образом 15 марта 2026 года. Призы не могут быть обменены на денежный эквивалент. Организатор оставляет за собой право вносить изменения в условия розыгрыша.</p>
+            <p class="contact">По вопросам обращайтесь: prize@example.com | +7 (495) 123-45-67</p>
+        </div>
+    </footer>
+
+    <div class="notification" id="notification">Ссылка скопирована в буфер обмена!</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyBtn = document.getElementById('copyBtn');
+            const linkInput = document.getElementById('linkInput');
+            const notification = document.getElementById('notification');
+            
+            copyBtn.addEventListener('click', function() {
+                // Select and copy the link
+                linkInput.select();
+                document.execCommand('copy');
+                
+                // Show notification
+                notification.classList.add('show');
+                
+                // Hide notification after 3 seconds
+                setTimeout(function() {
+                    notification.classList.remove('show');
+                }, 3000);
+                
+                // Visual feedback on button
+                copyBtn.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    Ссылка скопирована!
+                `;
+                
+                // Reset button text after 2 seconds
+                setTimeout(function() {
+                    copyBtn.innerHTML = `
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Скопировать ссылку для статуса
+                    `;
+                }, 2000);
+            });
+            
+            // Add floating animation to prize cards on scroll
+            const prizeCards = document.querySelectorAll('.prize-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = `float 6s ease-in-out infinite`;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            prizeCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
+
